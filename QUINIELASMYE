@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiniela</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f6f9;
+  text-align: center;
+}
+
+h1 {
+  color: #0a2a66;
+}
+
+.container {
+  max-width: 500px;
+  margin: auto;
+  background: white;
+  padding: 15px;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.partido {
+  display: grid;
+  grid-template-columns: 1fr auto auto auto 1fr;
+  align-items: center;
+  margin: 10px 0;
+  gap: 5px;
+}
+
+.partido span {
+  font-size: 14px;
+}
+
+input[type="radio"] {
+  transform: scale(1.2);
+}
+
+button {
+  background: #0a2a66;
+  color: white;
+  border: none;
+  padding: 12px;
+  width: 100%;
+  margin-top: 15px;
+  border-radius: 5px;
+  font-size: 16px;
+}
+
+input[type="text"] {
+  width: 100%;
+  padding: 10px;
+  margin-top: 15px;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+  <h1>Quiniela</h1>
+
+  <div class="partido">
+    <span>Alebrijes</span>
+    <input type="radio" name="p1" value="Local">
+    <input type="radio" name="p1" value="Empate">
+    <input type="radio" name="p1" value="Visita">
+    <span>UDG</span>
+  </div>
+
+  <div class="partido">
+    <span>At. La Paz</span>
+    <input type="radio" name="p2" value="Local">
+    <input type="radio" name="p2" value="Empate">
+    <input type="radio" name="p2" value="Visita">
+    <span>Jaiba Brava</span>
+  </div>
+
+  <div class="partido">
+    <span>México</span>
+    <input type="radio" name="p3" value="Local">
+    <input type="radio" name="p3" value="Empate">
+    <input type="radio" name="p3" value="Visita">
+    <span>Portugal</span>
+  </div>
+
+  <div class="partido">
+    <span>Colombia</span>
+    <input type="radio" name="p4" value="Local">
+    <input type="radio" name="p4" value="Empate">
+    <input type="radio" name="p4" value="Visita">
+    <span>Francia</span>
+  </div>
+
+  <input type="text" id="nombre" placeholder="Tu nombre">
+
+  <button onclick="enviarWhatsApp()">Enviar por WhatsApp</button>
+</div>
+
+<script>
+function enviarWhatsApp() {
+  let nombre = document.getElementById("nombre").value;
+  let mensaje = "📊 Quiniela\n";
+  mensaje += "Nombre: " + nombre + "\n\n";
+
+  let partidos = ["p1","p2","p3","p4"];
+
+  partidos.forEach((p, i) => {
+    let seleccion = document.querySelector(`input[name="${p}"]:checked`);
+    if (seleccion) {
+      mensaje += `Partido ${i+1}: ${seleccion.value}\n`;
+    } else {
+      mensaje += `Partido ${i+1}: Sin elegir\n`;
+    }
+  });
+
+  let telefono = "5217752553310"; //
+  let url = `https://wa.me/${telefono}?text=${encodeURIComponent(mensaje)}`;
+
+  window.open(url, "_blank");
+}
+</script>
+
+</body>
+</html>
